@@ -1,0 +1,47 @@
+@import "var.scss";
+@import "global.scss";
+@import "module-page.scss";
+
+.singer-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  li {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.72);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  li:hover {
+    transform: translateY(-1px);
+    color: #ffffff;
+    border-color: rgba(242, 193, 216, 0.24);
+  }
+
+  li.active {
+    color: #111111;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f2c1d8, #d3b4ff);
+    border-color: transparent;
+    box-shadow: 0 14px 30px rgba(227, 186, 245, 0.2);
+  }
+}
+
+::v-deep .el-pagination.is-background .btn-next,
+::v-deep .el-pagination.is-background .btn-prev,
+::v-deep .el-pagination.is-background .el-pager li {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: 12px;
+}
+
+::v-deep .el-pagination.is-background .el-pager li.active {
+  color: #111111;
+  background: linear-gradient(135deg, #f2c1d8, #d3b4ff);
+}

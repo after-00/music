@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC
+        "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xitong.music.dao.UserSongListSongMapper">
+    <resultMap id="BaseResultMap" type="com.xitong.music.pojo.UserSongListSong">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="song_list_id" jdbcType="INTEGER" property="songListId"/>
+        <result column="song_id" jdbcType="INTEGER" property="songId"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+    </resultMap>
+
+    <resultMap id="SongResultMap" type="com.xitong.music.pojo.Song">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="singer_id" jdbcType="VARCHAR" property="singerId"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="introduction" jdbcType="VARCHAR" property="introduction"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+        <result column="pic" jdbcType="VARCHAR" property="pic"/>
+        <result column="lyric" jdbcType="LONGVARCHAR" property="lyric"/>
+        <result column="url" jdbcType="VARCHAR" property="url"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.xitong.music.pojo.UserSongListSong" useGeneratedKeys="true" keyProperty="id">
+        insert into user_song_list_song(song_list_id,song_id,create_time)
+        values(#{songListId},#{songId},now())
+    </insert>
+
+    <delete id="deleteBySongListId" parameterType="java.lang.Integer">
+        delete from user_song_list_song
+        where song_list_id = #{songListId}
+    </delete>
+
+    <delete id="deleteBySongListIdAndSongId">
+        delete from user_song_list_song
+        where song_list_id = #{songListId} and song_id = #{songId}
+    </delete>
+
+    <select id="existSong" resultType="java.lang.Integer">
+        select count(*)
+        from user_song_list_song
+        where song_list_id = #{songListId} and song_id = #{songId}
+    </select>
+
+    <select id="songDetailOfSongListId" resultMap="SongResultMap" parameterType="java.lang.Integer">
+        select s.id,
+               s.singer_id,
+               s.name,
+               s.introduction,
+               s.create_time,
+               s.update_time,
+               s.pic,
+               s.lyric,
+               s.url
+        from user_song_list_song usls
+                 inner join song s on usls.song_id = s.id
+        where usls.song_list_id = #{songListId}
+        order by usls.create_time desc, usls.id desc
+    </select>
+</mapper>

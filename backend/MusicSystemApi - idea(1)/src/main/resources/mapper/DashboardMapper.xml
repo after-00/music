@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC
+        "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xitong.music.dao.DashboardMapper">
+
+    <select id="consumerCount" resultType="java.lang.Integer">
+        select count(1) from consumer
+    </select>
+
+    <select id="songCount" resultType="java.lang.Integer">
+        select count(1) from song
+    </select>
+
+    <select id="singerCount" resultType="java.lang.Integer">
+        select count(1) from singer
+    </select>
+
+    <select id="songListCount" resultType="java.lang.Integer">
+        select count(1) from song_list
+    </select>
+
+    <select id="songCategoryDistribution" resultType="java.util.HashMap">
+        select
+            ifnull(nullif(trim(style), ''), 'Uncategorized') as label,
+            count(1) as value
+        from song_list
+        group by ifnull(nullif(trim(style), ''), 'Uncategorized')
+        order by value desc, label asc
+    </select>
+
+    <select id="singerGenderDistribution" resultType="java.util.HashMap">
+        select
+            case
+                when sex = 0 then 'Female'
+                when sex = 1 then 'Male'
+                when sex = 2 then 'Group'
+                else 'Unknown'
+            end as label,
+            count(1) as value
+        from singer
+        group by
+            case
+                when sex = 0 then 'Female'
+                when sex = 1 then 'Male'
+                when sex = 2 then 'Group'
+                else 'Unknown'
+            end
+        order by value desc, label asc
+    </select>
+
+    <select id="spectrumSelectionDistribution" resultType="java.util.HashMap">
+        select
+            spectrum_type as type,
+            ifnull(
+                max(nullif(spectrum_name, '')),
+                case
+                    when spectrum_type = 0 then 'None'
+                    when spectrum_type = 1 then 'NeonBars'
+                    when spectrum_type = 2 then 'CircularRays'
+                    when spectrum_type = 3 then 'ParticleField'
+                    when spectrum_type = 4 then 'SpectrumTunnel'
+                    when spectrum_type = 5 then 'Waterfall'
+                    when spectrum_type = 6 then 'Heartbeat'
+                    when spectrum_type = 7 then 'SpiralGalaxy'
+                    else 'Other'
+                end
+            ) as label,
+            count(1) as value
+        from spectrum_selection_log
+        group by spectrum_type
+        order by spectrum_type asc
+    </select>
+
+    <insert id="insertSpectrumSelection" parameterType="com.xitong.music.pojo.SpectrumSelectionLog">
+        insert into spectrum_selection_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="consumerId != null">
+                consumer_id,
+            </if>
+            <if test="songId != null">
+                song_id,
+            </if>
+            <if test="spectrumType != null">
+                spectrum_type,
+            </if>
+            <if test="spectrumName != null and spectrumName != ''">
+                spectrum_name,
+            </if>
+            create_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="consumerId != null">
+                #{consumerId},
+            </if>
+            <if test="songId != null">
+                #{songId},
+            </if>
+            <if test="spectrumType != null">
+                #{spectrumType},
+            </if>
+            <if test="spectrumName != null and spectrumName != ''">
+                #{spectrumName},
+            </if>
+            now()
+        </trim>
+    </insert>
+
+</mapper>

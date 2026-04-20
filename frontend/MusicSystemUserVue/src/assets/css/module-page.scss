@@ -1,0 +1,127 @@
+@import "var.scss";
+@import "global.scss";
+
+.module-page {
+  width: 1320px;
+  max-width: calc(100vw - 32px);
+  margin: 110px auto 0;
+  padding-bottom: 40px;
+}
+
+.module-hero {
+  margin-bottom: 24px;
+  padding: 28px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(242, 193, 216, 0.18), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.module-hero__kicker {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: #f0bfd6;
+}
+
+.module-hero__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.module-hero__title {
+  margin-bottom: 12px;
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 0.95;
+  color: #ffffff;
+}
+
+.module-hero__desc {
+  max-width: 720px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.module-hero__stats {
+  min-width: 160px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: right;
+}
+
+.module-hero__stat-value {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.module-hero__stat-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.56);
+  text-transform: uppercase;
+}
+
+.module-shell {
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.22);
+}
+
+.module-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.module-filter-label {
+  flex: none;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.module-content {
+  min-width: 0;
+}
+
+.module-pagination {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+@media (max-width: 900px) {
+  .module-page {
+    width: 100%;
+    max-width: calc(100vw - 20px);
+    margin-top: 92px;
+  }
+
+  .module-hero__row,
+  .module-filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .module-hero__stats {
+    width: 100%;
+    text-align: left;
+  }
+}

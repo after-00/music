@@ -1,0 +1,14 @@
+@import "var.scss";
+@import "global.scss";
+
+
+
+.box-in {
+  visibility: visible;
+  display: inline-block;
+  height: 15px;
+  width: 15px;
+  border: 1px solid $color-black;
+  border-color: $color-black transparent transparent $color-black;
+  transform: rotate(45deg);
+}

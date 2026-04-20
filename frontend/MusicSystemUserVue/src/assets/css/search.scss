@@ -1,0 +1,62 @@
+@import "var.scss";
+@import "global.scss";
+
+.search{
+  margin: auto;
+  margin-top: $header-height + 20px;
+  background: transparent;
+  border-radius: 24px;
+  width: 900px;
+  position: relative;
+  padding: 8px 0 24px;
+}
+
+.search-close {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  min-width: 72px;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 40px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    background: rgba(240, 191, 214, 0.16);
+    border-color: rgba(240, 191, 214, 0.35);
+  }
+}
+
+.searchList-nav {
+  @include layout(space-around);
+  margin-top: 20px;
+  margin-bottom: 28px;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.78);
+  span {
+    line-height: 50px;
+    cursor: pointer;
+  }
+}
+
+.isActive {
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 5px solid #f0bfd6;
+}
+
+@media (max-width: 960px) {
+  .search {
+    width: calc(100% - 32px);
+  }
+
+  .search-close {
+    right: 8px;
+  }
+}

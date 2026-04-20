@@ -1,0 +1,11 @@
+{
+  "groups": [
+    {
+      "name": "swagger.config",
+      "type": "com.xitong.music.config.Knife4jConfig",
+      "sourceType": "com.xitong.music.config.Knife4jConfig"
+    }
+  ],
+  "properties": [],
+  "hints": []
+}

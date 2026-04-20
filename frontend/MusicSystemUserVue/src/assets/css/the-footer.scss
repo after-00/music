@@ -1,0 +1,10 @@
+@import "var.scss";
+@import "global.scss";
+
+.the-footer {
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  margin-bottom: 0;
+  @include layout(center, center, column);
+}

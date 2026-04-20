@@ -1,0 +1,749 @@
+@import "var.scss";
+@import "global.scss";
+
+$theme-rose-50: #fffafd;
+$theme-rose-100: #fff4f8;
+$theme-rose-200: #fee8f1;
+$theme-rose-300: #f9d7e6;
+$theme-rose-400: #efa3c1;
+$theme-rose-500: #de78a2;
+$theme-rose-600: #c55a84;
+$theme-text-strong: #6d4760;
+$theme-text-main: #7d6070;
+$theme-text-soft: #aa8e9c;
+$theme-border: rgba(239, 206, 223, 0.92);
+$theme-shadow: 0 24px 64px rgba(228, 171, 197, 0.2);
+$theme-shadow-strong: 0 28px 70px rgba(220, 162, 189, 0.26);
+$theme-gradient: linear-gradient(135deg, #f6cadc 0%, #fce7f1 52%, #fffafc 100%);
+$theme-accent: linear-gradient(135deg, #f5bfd6 0%, #f9dbe8 52%, #ffffff 100%);
+$theme-accent-strong: linear-gradient(135deg, #f2a9c6 0%, #f6c8dc 100%);
+
+@mixin user-panel($alpha: 0.84) {
+  border: 1px solid $theme-border;
+  background: rgba(255, 255, 255, $alpha);
+  box-shadow: $theme-shadow;
+  backdrop-filter: blur(18px);
+}
+
+@mixin user-pill {
+  border: 1px solid rgba(235, 192, 214, 0.9);
+  background: rgba(255, 250, 253, 0.88);
+  color: $theme-text-main;
+}
+
+@mixin accent-button {
+  border: 1px solid rgba(233, 171, 198, 0.9);
+  background: $theme-accent-strong;
+  color: #ffffff;
+  box-shadow: 0 16px 32px rgba(227, 154, 189, 0.2);
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+#app.app-default,
+#app.app-auth {
+  position: relative;
+  min-height: 100vh;
+  color: $theme-text-main;
+  background:
+    radial-gradient(circle at top left, rgba(255, 221, 234, 0.92), transparent 28%),
+    radial-gradient(circle at top right, rgba(253, 234, 244, 0.94), transparent 24%),
+    linear-gradient(180deg, #fffdfd 0%, #fff6fa 36%, #ffedf4 100%);
+  @include layout(flex-start, stretch, column);
+}
+
+#app.app-default {
+  padding-bottom: 120px;
+}
+
+#app.app-auth {
+  padding-bottom: 0;
+}
+
+#app.app-admin {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+.music-content {
+  flex: 1;
+  width: 100%;
+}
+
+#app.app-default .music-content,
+#app.app-auth .music-content {
+  color: $theme-text-main;
+}
+
+#app.app-default .header-shell,
+#app.app-auth .header-shell {
+  @include user-panel(0.78);
+  border-radius: 26px;
+}
+
+#app.app-default .logo-mark,
+#app.app-auth .logo-mark {
+  background: $theme-accent-strong;
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(228, 153, 188, 0.2);
+}
+
+#app.app-default .logo-copy strong,
+#app.app-auth .logo-copy strong {
+  color: $theme-text-strong;
+}
+
+#app.app-default .logo-copy span,
+#app.app-auth .logo-copy span {
+  color: $theme-text-soft;
+}
+
+#app.app-default .navbar li,
+#app.app-default .auth-links li,
+#app.app-auth .navbar li,
+#app.app-auth .auth-links li {
+  color: $theme-text-main;
+}
+
+#app.app-default .navbar li:hover,
+#app.app-default .auth-links li:hover,
+#app.app-auth .navbar li:hover,
+#app.app-auth .auth-links li:hover {
+  background: rgba(247, 219, 233, 0.76);
+  color: $theme-rose-600;
+}
+
+#app.app-default .navbar li.active,
+#app.app-default .auth-links li.active,
+#app.app-auth .navbar li.active,
+#app.app-auth .auth-links li.active {
+  border-color: rgba(235, 192, 214, 0.95);
+  background: $theme-accent;
+  color: $theme-rose-600 !important;
+  box-shadow: 0 14px 30px rgba(228, 170, 197, 0.18);
+}
+
+#app.app-default .header-search,
+#app.app-auth .header-search {
+  border: 1px solid rgba(236, 200, 218, 0.92);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(255, 245, 249, 0.9);
+}
+
+#app.app-default .header-search input,
+#app.app-auth .header-search input {
+  color: $theme-text-strong;
+}
+
+#app.app-default .header-search input::placeholder,
+#app.app-auth .header-search input::placeholder {
+  color: $theme-text-soft;
+}
+
+#app.app-default .header-search .search-btn,
+#app.app-auth .header-search .search-btn {
+  border-left-color: rgba(236, 200, 218, 0.92);
+  background: $theme-accent-strong;
+  color: #ffffff;
+}
+
+#app.app-default .header-right #user,
+#app.app-auth .header-right #user {
+  border: 1px solid rgba(236, 200, 218, 0.92);
+  box-shadow: 0 14px 28px rgba(228, 171, 197, 0.18);
+}
+
+#app.app-default .menu,
+#app.app-auth .menu {
+  @include user-panel(0.95);
+}
+
+#app.app-default .menu li,
+#app.app-auth .menu li {
+  color: $theme-text-main;
+}
+
+#app.app-default .menu li:hover,
+#app.app-auth .menu li:hover {
+  background: $theme-accent;
+  color: $theme-rose-600;
+}
+
+#app.app-default .home .highlight-card,
+#app.app-default .home .brand-banner,
+#app.app-default .module-hero,
+#app.app-default .module-shell,
+#app.app-default .content-item,
+#app.app-default .singer-album,
+#app.app-default .song-list-album,
+#app.app-default .album-slide,
+#app.app-default .intro,
+#app.app-default .album-title,
+#app.app-default .album-score,
+#app.app-default .comment,
+#app.app-default .popular,
+#app.app-default .profile-shell .playlist-panel,
+#app.app-default .profile-shell .album-title,
+#app.app-default .profile-shell .album-slide,
+#app.app-default .search,
+#app.app-default .searchSongs,
+#app.app-default .search-song-lists,
+#app.app-default .audio-to-score-card,
+#app.app-default .signin,
+#app.app-default .signUp,
+#app.app-default .setting,
+#app.app-default .the-aside,
+#app.app-default .play-bar .kongjian,
+#app.app-default .play-bar .item-up,
+#app.app-auth .signin,
+#app.app-auth .signUp {
+  @include user-panel();
+}
+
+#app.app-default .home .highlight-card__label,
+#app.app-default .module-hero__kicker,
+#app.app-default .module-filter-label,
+#app.app-default .detail-eyebrow,
+#app.app-default .album-title__kicker,
+#app.app-default .title-kicker,
+#app.app-default .item-badge,
+#app.app-default .section-kicker,
+#app.app-default .album-title__kicker,
+#app.app-default .playlist-panel__kicker,
+#app.app-default .eyebrow,
+#app.app-auth .sign-head p {
+  color: $theme-rose-500;
+}
+
+#app.app-default .home .highlight-card__value,
+#app.app-default .home .section-title,
+#app.app-default .module-hero__title,
+#app.app-default .module-hero__stat-value,
+#app.app-default .item-name,
+#app.app-default .title-main,
+#app.app-default .intro h2,
+#app.app-default .album-info h2,
+#app.app-default .album-title p,
+#app.app-default .album-score > span,
+#app.app-default .comment .comment-title,
+#app.app-default .popular .name,
+#app.app-default .playlist-panel__title,
+#app.app-default .info-value,
+#app.app-default .audio-to-score-page__title,
+#app.app-default .result-panel__group h3,
+#app.app-auth .sign-head h2,
+#app.app-auth .signUp-head {
+  color: $theme-text-strong;
+}
+
+#app.app-default .home .highlight-card__desc,
+#app.app-default .home .section-desc,
+#app.app-default .module-hero__desc,
+#app.app-default .module-hero__stat-label,
+#app.app-default .popular .content,
+#app.app-default .intro span,
+#app.app-default .album-info p,
+#app.app-default .current-tip,
+#app.app-default .audio-to-score-page__desc,
+#app.app-default .audio-to-score-card__label,
+#app.app-auth .sign-head p {
+  color: $theme-text-main;
+}
+
+#app.app-default .home .brand-banner {
+  border-color: rgba(241, 210, 225, 0.94);
+  background: linear-gradient(135deg, rgba(255, 251, 253, 0.92), rgba(255, 240, 247, 0.9));
+  border-radius: 30px;
+  box-shadow: 0 22px 48px rgba(232, 180, 205, 0.16);
+}
+
+#app.app-default .home .brand-banner__ghost {
+  background: linear-gradient(90deg, rgba(232, 139, 183, 0.3), rgba(203, 160, 255, 0.42), rgba(255, 209, 155, 0.26));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: 0 0 24px rgba(232, 180, 205, 0.14);
+}
+
+#app.app-default .home .brand-banner__title {
+  background: $theme-accent;
+  color: $theme-rose-600;
+  box-shadow: 0 18px 40px rgba(232, 180, 205, 0.22);
+}
+
+#app.app-default .home .section-outline {
+  color: rgba(228, 172, 198, 0.16);
+}
+
+#app.app-default .swiper {
+  @include user-panel(0.74);
+  border-radius: 34px;
+}
+
+#app.app-default .swiper .hero-stage,
+#app.app-default .swiper .hero-panel {
+  border: 1px solid rgba(240, 206, 223, 0.9);
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 22px 54px rgba(229, 176, 199, 0.18);
+  border-radius: 28px;
+}
+
+#app.app-default .swiper .hero-stage__image {
+  filter: saturate(0.94) brightness(1.04);
+}
+
+#app.app-default .swiper .hero-story__tag,
+#app.app-default .swiper .hero-panel__eyebrow,
+#app.app-default .swiper .hero-stat__label {
+  color: $theme-rose-500;
+}
+
+#app.app-default .swiper .hero-story__title,
+#app.app-default .swiper .hero-panel__title,
+#app.app-default .swiper .hero-stat__value,
+#app.app-default .swiper .hero-thumb.active {
+  color: $theme-text-strong;
+}
+
+#app.app-default .swiper .hero-story__text {
+  color: $theme-text-main;
+}
+
+#app.app-default .swiper .hero-dots__item {
+  background: rgba(223, 180, 203, 0.32);
+}
+
+#app.app-default .swiper .hero-dots__item.active {
+  background: $theme-accent-strong;
+}
+
+#app.app-default .swiper .hero-btn--primary,
+#app.app-default .swiper .hero-btn--secondary,
+#app.app-default .playlist-panel__create,
+#app.app-default .playlist-picker__create,
+#app.app-default .playlist-picker__add,
+#app.app-default .primary-btn,
+#app.app-default .info .btn div,
+#app.app-default .setting .el-button--primary,
+#app.app-auth .login-btn button:last-child {
+  @include accent-button;
+}
+
+#app.app-default .swiper .hero-btn--secondary {
+  background: rgba(255, 255, 255, 0.92);
+  color: $theme-rose-600;
+}
+
+#app.app-default .module-hero,
+#app.app-default .module-shell,
+#app.app-default .singer-album,
+#app.app-default .song-list-album,
+#app.app-default .content,
+#app.app-default .comment,
+#app.app-default .popular,
+#app.app-default .profile-shell .playlist-panel,
+#app.app-default .profile-shell .album-title,
+#app.app-default .profile-shell .album-slide {
+  border-color: rgba(239, 206, 223, 0.95);
+}
+
+#app.app-default .module-filter-bar,
+#app.app-default .album-info li,
+#app.app-default .info li,
+#app.app-default .album-title,
+#app.app-default .album-score,
+#app.app-default .profile-shell .album-info li,
+#app.app-default .playlist-panel__item,
+#app.app-default .menus li,
+#app.app-default .download-card,
+#app.app-default .audio-preview-card,
+#app.app-default .progress-panel__item,
+#app.app-default .playlist-picker__item,
+#app.app-default .playlist-picker__empty {
+  border: 1px solid rgba(242, 213, 226, 0.95);
+  background: rgba(255, 251, 253, 0.86);
+  box-shadow: 0 16px 36px rgba(234, 188, 210, 0.12);
+}
+
+#app.app-default .content-item:hover,
+#app.app-default .download-card:hover,
+#app.app-default .playlist-picker__add:hover,
+#app.app-default .playlist-panel__create:hover,
+#app.app-default .playlist-picker__create:hover,
+#app.app-default .primary-btn:hover,
+#app.app-auth .login-btn button:last-child:hover {
+  box-shadow: 0 18px 36px rgba(226, 157, 191, 0.24);
+}
+
+#app.app-default .content-item:hover {
+  border-color: rgba(232, 167, 195, 0.96);
+}
+
+#app.app-default .item-order,
+#app.app-default .song-index,
+#app.app-default .play-bar .item,
+#app.app-default .play-bar .item-volume .volume,
+#app.app-default .search-close,
+#app.app-default .close-btn,
+#app.app-default .ghost-btn,
+#app.app-default .delete-btn,
+#app.app-default .add-btn,
+#app.app-default .playlist-panel__delete,
+#app.app-default .song-list-header li,
+#app.app-default .singer-header li,
+#app.app-default .switch-btn,
+#app.app-auth .login-btn button:first-child {
+  @include user-pill;
+  box-shadow: none;
+}
+
+#app.app-default .song-list-header li:hover,
+#app.app-default .singer-header li:hover,
+#app.app-default .search-close:hover,
+#app.app-default .close-btn:hover,
+#app.app-default .ghost-btn:hover,
+#app.app-default .delete-btn:hover,
+#app.app-default .add-btn:hover,
+#app.app-default .playlist-panel__delete:hover,
+#app.app-default .switch-btn:hover,
+#app.app-auth .login-btn button:first-child:hover {
+  background: rgba(248, 225, 236, 0.95);
+  color: $theme-rose-600;
+}
+
+#app.app-default .song-list-header li.active,
+#app.app-default .singer-header li.active,
+#app.app-default .isActive,
+#app.app-default .menus li.is-play,
+#app.app-default .playlist-panel__item.active,
+#app.app-default .play-bar .item-main,
+#app.app-default .play-bar .item-mode.shuffle,
+#app.app-default .play-bar .item-mode.sequence,
+#app.app-default .status-box--success {
+  border-color: rgba(230, 169, 195, 0.96);
+  background: $theme-accent;
+  color: $theme-rose-600;
+}
+
+#app.app-default .song-list-header li.active,
+#app.app-default .singer-header li.active {
+  box-shadow: 0 14px 30px rgba(227, 168, 194, 0.18);
+}
+
+#app.app-default .isActive {
+  border-bottom-color: $theme-rose-500;
+}
+
+#app.app-default .search,
+#app.app-default .audio-to-score-card,
+#app.app-default .signin,
+#app.app-default .signUp,
+#app.app-default .setting,
+#app.app-auth .signin,
+#app.app-auth .signUp {
+  border-radius: 30px;
+}
+
+#app.app-default .searchList-nav,
+#app.app-default .comment-summary,
+#app.app-default .popular .time,
+#app.app-default .song-artist,
+#app.app-default .mode-caption,
+#app.app-default .audio-to-score-card__hint,
+#app.app-default .file-picker__name,
+#app.app-default .download-card__name,
+#app.app-default .audio-preview-card__name,
+#app.app-default .empty-state,
+#app.app-default .playlist-panel__meta,
+#app.app-default .info-label,
+#app.app-default .song-item--head,
+#app.app-default .song-item .item-index,
+#app.app-default .lyric-line.upcoming .lyric-text,
+#app.app-default .no-lyric,
+#app.app-default .singer,
+#app.app-auth .signin .el-form-item__label,
+#app.app-auth .signUp .demo-ruleForm .el-form-item__label,
+#app.app-auth .signUp .demo-ruleForm .el-radio__label {
+  color: $theme-text-soft;
+}
+
+#app.app-default .item-name,
+#app.app-default .song-name,
+#app.app-default .playlist-panel__name,
+#app.app-default .audio-to-score-card__label,
+#app.app-default .download-card,
+#app.app-default .audio-preview-card__label,
+#app.app-default .song-item,
+#app.app-default .lyric-text,
+#app.app-default .spectrum-option,
+#app.app-default .switch-btn,
+#app.app-default .play-bar .mode-chip,
+#app.app-default .play-bar .item-song-title :first-child,
+#app.app-default .play-bar .current-time,
+#app.app-default .play-bar .left-time,
+#app.app-default .play-bar .item-song-title :last-child,
+#app.app-default .popular .up {
+  color: $theme-text-main;
+}
+
+#app.app-default .song-index,
+#app.app-default .item-order {
+  background: rgba(249, 226, 237, 0.96);
+}
+
+#app.app-default .item-badge,
+#app.app-default .download-card__label,
+#app.app-default .audio-preview-card__label,
+#app.app-default .progress-panel__index,
+#app.app-default .album-title__kicker,
+#app.app-default .detail-eyebrow,
+#app.app-default .lyric-line.active .lyric-text {
+  color: $theme-rose-600;
+}
+
+#app.app-default .comment .el-textarea__inner,
+#app.app-default .signin .el-input__inner,
+#app.app-default .signUp .demo-ruleForm .el-input__inner,
+#app.app-default .signUp .demo-ruleForm .el-select .el-input__inner,
+#app.app-default .signUp .demo-ruleForm .el-date-editor.el-input__inner,
+#app.app-auth .signin .el-input__inner,
+#app.app-auth .signUp .demo-ruleForm .el-input__inner,
+#app.app-auth .signUp .demo-ruleForm .el-select .el-input__inner,
+#app.app-auth .signUp .demo-ruleForm .el-date-editor.el-input__inner,
+#app.app-default .audio-to-score-card__input,
+#app.app-default .setting .el-input__inner,
+#app.app-default .setting .el-select .el-input__inner,
+#app.app-default .setting .el-date-editor.el-input__inner {
+  border: 1px solid rgba(236, 200, 218, 0.95);
+  background: rgba(255, 255, 255, 0.98);
+  color: $theme-text-strong;
+  box-shadow: none;
+}
+
+#app.app-default .comment .el-textarea__inner::placeholder,
+#app.app-default .signin .el-input__inner::placeholder,
+#app.app-default .signUp .demo-ruleForm .el-input__inner::placeholder,
+#app.app-default .audio-to-score-card__input::placeholder,
+#app.app-default .setting .el-input__inner::placeholder,
+#app.app-auth .signin .el-input__inner::placeholder,
+#app.app-auth .signUp .demo-ruleForm .el-input__inner::placeholder {
+  color: $theme-text-soft;
+}
+
+#app.app-default .comment .el-textarea__inner:focus,
+#app.app-default .signin .el-input__inner:focus,
+#app.app-default .signUp .demo-ruleForm .el-input__inner:focus,
+#app.app-default .audio-to-score-card__input:focus,
+#app.app-default .setting .el-input__inner:focus,
+#app.app-auth .signin .el-input__inner:focus,
+#app.app-auth .signUp .demo-ruleForm .el-input__inner:focus {
+  border-color: rgba(224, 137, 175, 0.96);
+  box-shadow: 0 0 0 3px rgba(237, 182, 208, 0.22);
+}
+
+#app.app-default .signUp .demo-ruleForm .el-radio__input.is-checked .el-radio__inner,
+#app.app-auth .signUp .demo-ruleForm .el-radio__input.is-checked .el-radio__inner {
+  border-color: $theme-rose-500;
+  background: $theme-rose-500;
+}
+
+#app.app-default .signUp .demo-ruleForm .el-radio__input.is-checked + .el-radio__label,
+#app.app-auth .signUp .demo-ruleForm .el-radio__input.is-checked + .el-radio__label {
+  color: $theme-rose-600;
+}
+
+#app.app-default .el-pagination.is-background .btn-next,
+#app.app-default .el-pagination.is-background .btn-prev,
+#app.app-default .el-pagination.is-background .el-pager li {
+  border: 1px solid rgba(239, 206, 223, 0.95);
+  background: rgba(255, 255, 255, 0.88);
+  color: $theme-text-main;
+  box-shadow: none;
+}
+
+#app.app-default .el-pagination.is-background .el-pager li.active {
+  background: $theme-accent;
+  color: $theme-rose-600;
+}
+
+#app.app-default .singer-album,
+#app.app-default .song-list-album {
+  background: rgba(255, 251, 253, 0.82);
+}
+
+#app.app-default .setting {
+  background: rgba(255, 251, 253, 0.9);
+}
+
+#app.app-default .leftCol .settingsMainHeader,
+#app.app-default .info .title,
+#app.app-default .upload .title {
+  color: $theme-text-strong;
+}
+
+#app.app-default .setting-aside li {
+  color: $theme-text-main;
+}
+
+#app.app-default .setting-aside li:hover,
+#app.app-default .activeColor {
+  background: $theme-accent-strong !important;
+  color: #ffffff;
+}
+
+#app.app-default .setting hr,
+#app.app-default .upload hr,
+#app.app-default .info hr {
+  border-color: rgba(242, 213, 226, 0.9);
+}
+
+#app.app-default .setting .el-upload-dragger {
+  border: 1px dashed rgba(228, 171, 197, 0.95);
+  background: rgba(255, 251, 253, 0.9);
+}
+
+#app.app-default .the-aside {
+  color: $theme-text-main;
+}
+
+#app.app-default .title span,
+#app.app-default .song-artist,
+#app.app-default .empty-tip {
+  color: $theme-text-soft;
+}
+
+#app.app-default .menus li.is-play .song-name,
+#app.app-default .menus li.is-play .song-index {
+  color: $theme-rose-600;
+}
+
+#app.app-default .play-bar .item-up,
+#app.app-default .play-bar .kongjian {
+  border-color: rgba(239, 206, 223, 0.95);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+#app.app-default .play-bar .item {
+  color: $theme-text-main;
+}
+
+#app.app-default .play-bar .item .icon.active,
+#app.app-default .play-bar .item:hover .icon,
+#app.app-default .play-bar .item:hover svg.bi-share-fill {
+  color: $theme-rose-600;
+  fill: $theme-rose-600;
+}
+
+#app.app-default .play-bar .progress {
+  background: rgba(241, 211, 225, 0.86);
+}
+
+#app.app-default .play-bar .progress .cur-progress {
+  background: linear-gradient(90deg, #ef9fbe 0%, #f7cddd 52%, #fde7f0 100%);
+}
+
+#app.app-default .play-bar .progress .idot {
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(235, 189, 211, 0.28);
+}
+
+#app.app-default .play-bar .icon,
+#app.app-default .play-bar svg.bi-share-fill {
+  color: $theme-text-main;
+  fill: $theme-text-main;
+}
+
+#app.app-auth .bg,
+#app.app-default .bg {
+  background:
+    linear-gradient(180deg, rgba(255, 249, 252, 0.72), rgba(255, 238, 246, 0.86)),
+    url("~@/assets/img/bg.jpg") center/cover no-repeat;
+}
+
+#app.app-auth .bg::before,
+#app.app-default .bg::before {
+  background:
+    radial-gradient(circle at top left, rgba(247, 205, 223, 0.42), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255, 235, 244, 0.78), transparent 32%);
+}
+
+#app.app-auth .signin,
+#app.app-auth .signUp,
+#app.app-default .signin,
+#app.app-default .signUp {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: $theme-shadow-strong;
+}
+
+#app.app-default .audio-to-score-page {
+  background:
+    radial-gradient(circle at top left, rgba(248, 216, 230, 0.56), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 237, 245, 0.84), transparent 26%),
+    linear-gradient(180deg, #fffdfd 0%, #fff5f9 50%, #ffedf4 100%);
+}
+
+#app.app-default .audio-to-score-page::before {
+  background-image:
+    linear-gradient(rgba(240, 211, 225, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 211, 225, 0.28) 1px, transparent 1px);
+}
+
+#app.app-default .status-box--error {
+  border: 1px solid rgba(235, 168, 168, 0.86);
+  background: rgba(255, 242, 244, 0.92);
+  color: #b35f73;
+}
+
+#app.app-default .status-box--success {
+  color: $theme-rose-600;
+}
+
+#app.app-default .empty-state {
+  border: 1px dashed rgba(235, 192, 214, 0.95);
+  background: rgba(255, 251, 253, 0.82);
+}
+
+#app.app-default .lyric-page {
+  background: transparent;
+}
+
+#app.app-default .lyric-container {
+  max-width: 760px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+#app.app-default .song-title {
+  color: $theme-text-strong;
+  text-shadow: 0 8px 24px rgba(235, 197, 215, 0.4);
+}
+
+#app.app-default .lyric-line:hover {
+  background: rgba(250, 230, 239, 0.58);
+}
+
+#app.app-default .lyric-line.passed .lyric-text {
+  color: rgba(154, 124, 139, 0.7);
+}
+
+#app.app-default .lyric-line.active .lyric-text {
+  text-shadow: 0 0 10px rgba(250, 231, 240, 0.8), 0 0 20px rgba(227, 153, 188, 0.24);
+}
+
+#app.app-default .spectrum-popup {
+  @include user-panel(0.94);
+}
+
+#app.app-default .spectrum-option:hover {
+  background: rgba(248, 223, 234, 0.76);
+}
+
+#app.app-default .spectrum-option.active {
+  background: $theme-accent;
+  color: $theme-rose-600;
+}
